@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diddy's Minecraft</title>
+
+<!-- Minecraft Font -->
+<link href="https://fonts.cdnfonts.com/css/minecraft-4" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Minecraft', Arial, sans-serif;
+    background: linear-gradient(#3b7a2a, #1e3d1a);
+    color: white;
+    text-align: center;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+}
+
+header {
+    background: #2d5a1f;
+    padding: 20px;
+    font-size: 32px;
+    border-bottom: 4px solid #1a3312;
+}
+
+nav {
+    background: #1a3312;
+    padding: 10px;
+}
+
+nav a {
+    color: #9be564;
+    margin: 0 15px;
+    text-decoration: none;
+}
+
+.hero {
+    padding: 60px 20px;
+    background: url('https://wallpapercave.com/wp/wp2757874.jpg') center/cover no-repeat;
+}
+
+.box {
+    background: #2d5a1f;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 10px;
+    width: 80%;
+}
+
+button {
+    background: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+iframe {
+    width: 90%;
+    height: 500px;
+    border: none;
+    margin-top: 20px;
+}
+
+input {
+    padding: 10px;
+    margin: 5px;
+    border-radius: 5px;
+    border: none;
+}
+
+footer {
+    background: #1a3312;
+    padding: 30px;
+    font-size: 16px;
+    letter-spacing: 1px;
+    line-height: 1.6;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+Diddy's Minecraft 🌍
+</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#servers">Servers</a>
+<a href="#play">Play</a>
+<a href="#login">Login</a>
+<a href="#download">Download</a>
+</nav>
+
+<section class="hero">
+<h1>Play Minecraft in Your Browser</h1>
+<p>No download needed!</p>
+<br>
+<a href="https://eaglercraft.com/mc/1.8/" target="_blank">
+<button>▶ Play Now</button>
+</a>
+</section>
+
+<div class="box" id="play">
+<h2>🎮 Play Eaglercraft 1.8</h2>
+<p>Click below to play directly in your browser:</p>
+
+<iframe src="https://eaglercraft.com/mc/1.8/" allowfullscreen></iframe>
+</div>
+
+<div class="box" id="servers">
+<h2>🌐 Server List</h2>
+<p>Popular servers:</p>
+<ul style="list-style:none; padding:0;">
+<li>✔ ArchMC</li>
+<li>✔ Zentic</li>
+<li>✔ Vanilla SMP</li>
+</ul>
+</div>
+
+<div class="box" id="login">
+<h2>🔐 Login</h2>
+<input type="text" placeholder="Username"><br>
+<input type="password" placeholder="Password"><br>
+<button onclick="alert('Login system coming soon!')">Login</button>
+</div>
+
+<div class="box">
+<h2>✨ Features</h2>
+<p>
+✔ Browser Minecraft<br>
+✔ Multiplayer Ready<br>
+✔ Smooth Gameplay
+</p>
+</div>
+
+<footer id="download">
+<h2>⬇ Download Eaglercraft 1.8</h2>
+<p>Click below:</p>
+<a href="https://eaglercraft.com/" download>
+<button>Download</button>
+</a>
+
+<p style="margin-top:20px; font-size:14px;">
+Not affiliated with Mojang.<br>Made by Puran Singh from SLPSS<br>For the best steal: a brainrot grinder Rahul78 mischiviousrahul_15
+</p>
+</footer>
+
+<script>
+// Simple particle effect
+const canvas = document.createElement('canvas');
+document.body.appendChild(canvas);
+canvas.style.position = 'fixed';
+canvas.style.top = 0;
+canvas.style.left = 0;
+canvas.style.zIndex = -1;
+
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+for (let i = 0; i < 50; i++) {
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 3 + 1,
+        speed: Math.random() * 1 + 0.5
+    });
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = 'white';
+
+    particles.forEach(p => {
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+        p.y += p.speed;
+        if (p.y > canvas.height) p.y = 0;
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
